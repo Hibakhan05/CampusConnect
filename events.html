@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events - CampusConnect</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+  <nav id="main-nav"></nav>
+
+  <div class="page-wrapper">
+    <div class="container">
+      <div class="page-header">
+        <h1>Campus Events</h1>
+        <button class="btn btn-primary" id="create-event-btn">+ Create Event</button>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="search-events" class="form-control" placeholder="Search events...">
+        <select id="filter-status" class="form-control">
+          <option value="">All Status</option>
+          <option value="approved">Approved</option>
+          <option value="pending">Pending</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <input type="date" id="filter-date" class="form-control">
+      </div>
+
+      <div id="events-container" class="cards-grid"></div>
+    </div>
+  </div>
+
+  <!-- Create Event Modal -->
+  <div class="modal" id="event-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create Event</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="event-form">
+        <div class="form-group">
+          <label for="title">Title</label>
+          <input type="text" id="title" name="title" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" class="form-control" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="event_date">Date</label>
+          <input type="date" id="event_date" name="event_date" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="event_time">Time</label>
+          <input type="time" id="event_time" name="event_time" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input type="text" id="location" name="location" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="image">Event Image (optional)</label>
+          <input type="file" id="image" name="image" class="form-control" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Submit for Approval</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/gsap-animations.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>

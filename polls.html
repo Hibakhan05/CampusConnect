@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polls - CampusConnect</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+  <nav id="main-nav"></nav>
+
+  <div class="page-wrapper">
+    <div class="container">
+      <div class="page-header">
+        <h1>Campus Polls</h1>
+        <button class="btn btn-primary" id="create-poll-btn">+ Create Poll</button>
+      </div>
+
+      <div id="polls-container" class="cards-grid" style="grid-template-columns:1fr"></div>
+    </div>
+  </div>
+
+  <!-- Create Poll Modal -->
+  <div class="modal" id="poll-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create Poll</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="poll-form">
+        <div class="form-group">
+          <label for="question">Question</label>
+          <input type="text" id="question" name="question" class="form-control" required placeholder="What should we ask?">
+        </div>
+        <div class="form-group">
+          <label>Options</label>
+          <div id="poll-options-container">
+            <input type="text" class="form-control poll-option-input" placeholder="Option 1" required style="margin-bottom:0.5rem">
+            <input type="text" class="form-control poll-option-input" placeholder="Option 2" required style="margin-bottom:0.5rem">
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="add-option-btn" style="margin-top:0.5rem">+ Add Option</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Poll</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/gsap-animations.js"></script>
+  <script src="js/polls.js"></script>
+</body>
+</html>

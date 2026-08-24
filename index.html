@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect - Student Community Platform</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+  <nav class="landing-nav">
+    <div class="brand">CampusConnect</div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div>
+        <h1 class="hero-title">Connect. Learn. <span>Grow.</span></h1>
+        <p class="hero-subtitle">Your campus community hub for posts, events, study partners, polls, and more. Built by students, for students.</p>
+        <div class="hero-buttons">
+          <a href="signup.html" class="btn btn-primary btn-lg">Get Started</a>
+          <a href="login.html" class="btn btn-outline btn-lg">Login</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-graphic">🎓</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="scroll-reveal" style="text-align:center">Everything You Need on Campus</h2>
+      <div class="features-grid cards-grid">
+        <div class="feature-card card scroll-reveal">
+          <div class="feature-icon">📝</div>
+          <h3>Community Posts</h3>
+          <p>Share ideas, photos, and discussions. Like and comment on posts from your peers.</p>
+        </div>
+        <div class="feature-card card scroll-reveal">
+          <div class="feature-icon">📅</div>
+          <h3>Campus Events</h3>
+          <p>Discover and join upcoming events. Create your own and manage registrations.</p>
+        </div>
+        <div class="feature-card card scroll-reveal">
+          <div class="feature-icon">🤝</div>
+          <h3>Study Partners</h3>
+          <p>Find study buddies by subject, skill, and experience level.</p>
+        </div>
+        <div class="feature-card card scroll-reveal">
+          <div class="feature-icon">📊</div>
+          <h3>Polls & Voting</h3>
+          <p>Create polls, vote once, and see live results with percentages.</p>
+        </div>
+        <div class="feature-card card scroll-reveal">
+          <div class="feature-icon">🔔</div>
+          <h3>Notifications</h3>
+          <p>Stay updated on likes, comments, event joins, and admin announcements.</p>
+        </div>
+        <div class="feature-card card scroll-reveal">
+          <div class="feature-icon">🛡️</div>
+          <h3>Secure & Private</h3>
+          <p>Row-level security ensures your data stays safe. Role-based admin controls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CampusConnect. Built with ❤️ for students.</p>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/gsap-animations.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      redirectIfAuthenticated();
+      const toggle = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', saved);
+      toggle.textContent = saved === 'dark' ? '☀️' : '🌙';
+      toggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - CampusConnect</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <button class="theme-toggle auth-theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+  <div class="auth-page">
+    <div class="auth-card">
+      <h1>Join CampusConnect</h1>
+      <p class="subtitle">Create your student account</p>
+
+      <form id="signup-form">
+        <div class="form-group">
+          <label for="full_name">Full Name</label>
+          <input type="text" id="full_name" class="form-control" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" class="form-control" required placeholder="you@university.edu">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" required minlength="6" placeholder="Min 6 characters">
+        </div>
+        <div class="form-group">
+          <label for="confirm_password">Confirm Password</label>
+          <input type="password" id="confirm_password" class="form-control" required placeholder="Confirm password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Login</a>
+      </div>
+      <div class="auth-footer">
+        <a href="index.html">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    initThemeToggle();
+    redirectIfAuthenticated();
+
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('full_name').value.trim();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm_password').value;
+
+      if (password !== confirm) {
+        showToast('Passwords do not match.', 'error');
+        return;
+      }
+
+      try {
+        await signUp(email, password, fullName);
+        showToast('Account created! Check your email to verify.', 'success');
+        setTimeout(() => window.location.href = 'login.html', 2000);
+      } catch (err) {
+        showToast(err.message || 'Signup failed.', 'error');
+      }
+    });
+  </script>
+</body>
+</html>
